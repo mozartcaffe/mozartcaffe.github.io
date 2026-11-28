@@ -438,11 +438,19 @@ renderAll();
     btn.querySelector("span").textContent = playing ? (T[lang].musicOff) : (T[lang].musicOn);
   }
   window.__musicUI = () => btn && ui();
-  btn.addEventListener("click", e=>{ e.stopPropagation(); userTouched = true; playing ? stop() : start(); });
-  // browsers only allow sound after a tap: start on the first tap anywhere
+    // browsers only allow sound after a tap: start on the first tap anywhere
   let userTouched = false;
-  const first = () => { if(userTouched) return; userTouched = true; if(!playing) start(); };
-  ["pointerdown","touchstart","keydown"].forEach(ev=>document.addEventListener(ev, first, {once:true, passive:true}));
+  const EVS = ["touchend","pointerup","click","keydown","mousedown"];
+  const unlock = () => {
+    if(userTouched) return;
+    if(!playing) start();
+    // keep listening until the browser really lets audio run (scroll touches sometimes don't count)
+    setTimeout(()=>{ if(ctx && ctx.state === "running"){ userTouched = true; EVS.forEach(ev=>document.removeEventListener(ev, unlock, true)); } }, 60);
+  };
+  EVS.forEach(ev=>document.addEventListener(ev, unlock, {capture:true, passive:true}));
+  // try right away too: works where the browser allows autoplay (some desktops / returning visitors)
+  try{ start(); setTimeout(()=>{ if(ctx && ctx.state !== "running"){ clearInterval(timer); playing = false; ui(); } else if(ctx){ userTouched = true; } }, 300); }catch(e){}
+btn.addEventListener("click", e=>{ e.stopPropagation(); userTouched = true; EVS.forEach(ev=>document.removeEventListener(ev, unlock, true)); playing ? stop() : start(); });
   document.addEventListener("visibilitychange", ()=>{
     if(!ctx) return;
     if(document.hidden){ try{ ctx.suspend(); }catch(e){} clearInterval(timer); }
