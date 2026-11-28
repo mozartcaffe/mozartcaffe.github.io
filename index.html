@@ -34,7 +34,11 @@
   .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
   h1{font-family:Fraunces,serif;font-weight:700;font-style:italic;font-size:clamp(58px,17vw,84px);line-height:.95;margin:10px 0 2px;
      background:linear-gradient(180deg,var(--gold2),var(--gold) 70%,#a9843f);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{font-family:Fraunces,serif;font-size:18px;color:var(--cream);opacity:.9}
+  .sign{display:inline-flex;flex-direction:column;align-items:center;margin-top:14px;padding:12px 34px 10px;
+        border:2px solid var(--gold);border-radius:14px;outline:1px solid rgba(216,179,106,.45);outline-offset:4px;
+        background:linear-gradient(180deg,rgba(216,179,106,.16),rgba(216,179,106,.04))}
+  .sign-t{font-family:Fraunces,serif;font-weight:700;font-size:clamp(40px,12vw,54px);line-height:1;letter-spacing:.14em;margin-right:-.14em;color:var(--cream)}
+  .sign-s{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:6px}
   .staff{display:block;margin:16px auto 0;width:220px;height:34px;opacity:.85}
   .lang{position:absolute;top:16px;right:18px;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
   .lang button{background:none;border:0;color:var(--muted);font:600 12px Manrope,sans-serif;padding:6px 10px;cursor:pointer;letter-spacing:.06em}
@@ -121,7 +125,7 @@
   <header>
     <div class="eyebrow" data-t="eyebrow">Božićni sajam · Slavonski Brod</div>
     <h1>Mozart</h1>
-    <div class="sub" data-t="sub">Advent meni 2026.</div>
+    <div class="sign"><span class="sign-t" data-t="sign">MENI</span><span class="sign-s" data-t="sub">Advent 2026.</span></div>
     <!-- music staff with notes -->
     <svg class="staff" viewBox="0 0 220 34" fill="none" stroke="#d8b36a" stroke-width="1">
       <path d="M0 6H220M0 12H220M0 18H220M0 24H220M0 30H220" opacity=".35"/>
@@ -234,13 +238,13 @@ const HUTS = [
 ];
 
 const T = {
-  hr:{eyebrow:"Božićni sajam · Slavonski Brod", sub:"Advent meni 2026.",
+  hr:{eyebrow:"Božićni sajam · Slavonski Brod", sign:"MENI", sub:"Advent 2026.",
       notice:"Pogledaj ponudu i <b>naruči na kućici</b>. Meni je samo informativan.",
       payT:"Plaćanje", payD:"Gotovina i kartice. Molimo naglasite plaćanje karticom prilikom naručivanja.",
       locT:"Gdje smo", locD:"Božićni sajam, Trg Ivane Brlić-Mažuranić",
       foot:"Cijene su u eurima (€) i uključuju PDV.<br>Za informacije o alergenima pitajte osoblje.<br>Račun je obavezno uzeti.",
       hut:"Kućica", here:"Tu si", musicOn:"Pusti glazbu", musicOff:"Ugasi glazbu", star:"Preporuka", hot:"Toplo", por:"por.", kom:"kom"},
-  en:{eyebrow:"Christmas Market · Slavonski Brod", sub:"Advent menu 2026",
+  en:{eyebrow:"Christmas Market · Slavonski Brod", sign:"MENU", sub:"Advent 2026",
       notice:"Have a look and <b>order at the hut</b>. This menu is for information only.",
       payT:"Payment", payD:"Cash and cards. Please mention card payment when ordering.",
       locT:"Find us", locD:"Christmas Market, Ivana Brlić-Mažuranić Square",
